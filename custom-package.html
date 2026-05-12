@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Package - Spark Marketing Agency</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="custom-package.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <section class="custom-package-section">
+            <div class="container">
+                <div class="container">
+                    <a href="index.html" class="btn btn-outline" aria-label="Go back to homepage">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Go Back</span>
+                    </a>
+                </div>
+                <header class="section-header">
+                    <h2 class="section-title">Build Your Custom Package</h2>
+                    <p class="section-subtitle">Add projects one by one. Mix any service, length, and team member.</p>
+                </header>
+
+                <form class="custom-package-form" id="customPackageForm">
+                    
+                    <!-- Cart Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-shopping-cart"></i>
+                            Your Package Cart
+                        </h3>
+                        
+                        <div class="cart-container">
+                            <div class="cart-header">
+                                <span>Service</span>
+                                <span>Video Length</span>
+                                <span>Team Member</span>
+                                <span>Price</span>
+                                <span></span>
+                            </div>
+                            <div class="cart-items" id="cartItems">
+                                <div class="empty-cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <p>Your cart is empty</p>
+                                    <p style="font-size: 0.85rem;">Click "Start Your Project" below to start building your package</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="add-video-btn" id="addVideoBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Start Your Project</span>
+                        </button>
+
+                         <div class="deposit-summary cart-summary" id="cartSummary">
+                            <div class="summary-row">
+                                <span class="summary-label">Total Projects:</span>
+                                <span class="summary-value" id="totalVideosCount">0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Total Package Price:</span>
+                                <span class="summary-value" id="totalPrice">0 EGP</span>
+                            </div>
+                            <div class="summary-row deposit-row">
+                                <span class="summary-label">Required Deposit (50%):</span>
+                                <span class="summary-value deposit-amount" id="depositAmount">0 EGP</span>
+                            </div>
+                            <div class="summary-row remaining-row">
+                                <span class="summary-label">Remaining Balance:</span>
+                                <span class="summary-value" id="remainingAmount">0 EGP</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-edit"></i>
+                            Describe Your Project
+                        </h3>
+                        <div class="content-description">
+                            <label for="project-description">Project Script</label>
+                            <textarea 
+                                id="project-description" 
+                                name="project-description" 
+                                rows="8" 
+                                placeholder="Please provide us with the script for the videos you want..."
+                                required
+                            ></textarea>
+                            <div class="char-counter">
+                                <span id="charCount">0</span> / 1000 characters
+                            </div>
+                            <button type="button" class="btn-need-help" id="needHelpBtn">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Don't have a script? We'll help you!</span>
+                            </button>
+                            <p class="helper-text" id="helpMessage" style="display: none;">
+                                <i class="fas fa-check-circle"></i> Great! Our team will contact you to help create the perfect script for your campaign.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-envelope"></i>
+                            Contact Information
+                        </h3>
+                        <div class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="company">Company Name</label>
+                                    <input type="text" id="company" name="company">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-credit-card"></i>
+                            Payment Deposit (50%)
+                        </h3>
+                        <div class="payment-deposit">
+                            
+                            <div class="payment-form">
+                                <div class="payment-header">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <span>Visa Card Payment</span>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cardNumber">Card Number</label>
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cardName">Cardholder Name</label>
+                                        <input type="text" id="cardName" name="cardName" placeholder="John Doe" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate">Expiry Date</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV</label>
+                                        <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-notice">
+                                    <i class="fas fa-lock"></i>
+                                    <p>Your payment information is secure and encrypted. The 50% deposit will be processed immediately.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="cart-data" id="cartData">
+
+                    <button type="submit" class="btn btn-primary btn-large submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Package Request</span>
+                    </button>
+                    <div class="form-message" id="formMessage" role="alert"></div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="videoModal" class="video-modal-overlay">
+        <div class="video-modal">
+            <div class="video-modal-header">
+                <h3>Customise your Video</h3>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="video-modal-body">
+                <div class="modal-select-group">
+                    <label>Select Service</label>
+                    <select id="modalService" class="modal-select">
+                        <option value="">-- Choose Service --</option>
+                        <option value="Content Production">Content Production</option>
+                        <option value="Social Media Content">Social Media Content</option>
+                        <option value="Creative Direction">Creative Direction</option>
+                        <option value="Voice Over & Script Writing">Voice Over & Script Writing</option>
+                    </select>
+                </div>
+                
+                <div class="modal-select-group">
+                    <label>Select Video Length</label>
+                    <select id="modalLength" class="modal-select">
+                        <option value="">-- Choose Length --</option>
+                        <option value="short" data-price="799">Short (15-30 sec) - 799 EGP</option>
+                        <option value="medium" data-price="1400">Medium (30-60 sec) - 1,400 EGP</option>
+                        <option value="long" data-price="1700">Long (60-120 sec) - 1,700 EGP</option>
+                    </select>
+                </div>
+                
+                <div class="modal-select-group">
+                    <label>Select Team Member</label>
+                    <select id="modalTeam" class="modal-select">
+                        <option value="">-- Choose Team Member --</option>
+                        <option value="Al-Saeed">Al-Saeed</option>
+                        <option value="Mariam">Mariam</option>
+                        <option value="Marihan">Marihan</option>
+                        <option value="Talaat">Talaat</option>
+                        <option value="Salma">Salma</option>
+                    </select>
+                </div>
+            </div>
+            <div class="video-modal-footer">
+                <button type="button" class="cancel-modal-btn" id="cancelModalBtn">Cancel</button>
+                <button type="button" class="add-to-cart-btn" id="confirmAddBtn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal Overlay -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="modal-title">Request Submitted!</h3>
+            <p class="modal-message" id="modalMessage">Thank you! Your custom package request has been submitted successfully. We'll contact you within 24 hours.</p>
+            <button class="modal-btn" id="closeSuccessModalBtn">Got it!</button>
+        </div>
+    </div>
+
+    
+    <script src="custom.js"></script>
+</body>
+</html>
